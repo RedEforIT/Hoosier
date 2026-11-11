@@ -1,0 +1,49 @@
+# build output
+/hoosier
+/hoosier.exe
+/dist/
+*.test
+*.out
+*.prof
+*.pprof
+coverage.*
+
+# secrets and local configuration: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.local.toml
+*.local.md
+secrets/
+credentials*
+
+# local data (databases, object storage, caches)
+/data/
+/minio-data/
+*.db
+*.sqlite
+*.log
+
+# benchmark and profiling output
+/bench/results/
+/bench/*.txt
+
+# working notes and private instructions (not part of the project)
+progress.md
+INSTRUCTIONS.md
+instructions.md
+/notes/
+
+# operating system and editor files
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
+.idea/
+.vscode/
+*.swp
+*~
