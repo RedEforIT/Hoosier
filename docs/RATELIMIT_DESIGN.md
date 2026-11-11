@@ -1,6 +1,6 @@
 # Rate limiting
 
-Status: **draft, for approval. No code written.**
+Status: **approved (recommendations taken). Step 1, `internal/ratelimit`, is written but not yet run; steps 2 to 4 are not started.**
 
 ## Why
 
@@ -74,9 +74,9 @@ dropped at any time.
 ## Store
 
 - One process-wide store (like the session store), sharded (16 shards, a mutex
-  each), entries `{key [16]byte, tat int64}` plus map overhead, charged at 64
+  each), entries `{key [16]byte, tat int64}` plus map overhead, charged at 128
   bytes each.
-- Bound: `-ratelimit-memory-mib` (default 16, which is about 250,000 keys).
+- Bound: `-ratelimit-memory-mib` (default 16, which is about 130,000 keys).
   Expired entries are swept every minute and whenever a shard is full.
 - When it is full of live entries, the entries closest to expiry are evicted
   first (they are the ones a client has nearly earned back). Known limit, written
