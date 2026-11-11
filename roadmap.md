@@ -30,7 +30,7 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done. "Done" means written A
 - [x] Example app (`apps/example`), covered by `server/example_test.go`
 - [x] Tests: router, safepath, sandbox, html escaping, json, server integration
 - [x] Docs: README, ARCHITECTURE, LUA_API
-- [x] **Verified by running `go test -race ./...`** (2026-11-09, Go 1.27.3, darwin/arm64; all packages pass)
+- [x] **Verified by running `go test -race ./...`** (2026-11-09, Go 1.27; all packages pass)
 
 ## Milestone 2: Application environment
 
@@ -65,7 +65,7 @@ Gaps found when sizing a forum on Hoosier. M3 (database) and M4 (sessions, cooki
 
 ## Milestone 3: Concurrency
 
-- [~] gopher-lua vs golua benchmark spike. Step 1 done: gopher-lua baseline through the real pipeline (`appmgr/bench_test.go`, numbers in progress.md), plus GC profiling and tuning. Step 2 (the same workloads on golua) is low priority: profiles show allocation and GC, not VM speed, limit throughput. Needs a decision on which golua, see progress.md
+- [~] gopher-lua vs golua benchmark spike. Step 1 done: gopher-lua baseline through the real pipeline (`appmgr/bench_test.go`), plus GC profiling and tuning. Step 2 (the same workloads on golua) is low priority: profiles show allocation and GC, not VM speed, limit throughput. Needs a decision on which golua (arnodel/golua is Lua 5.4, Shopify/go-lua is 5.2)
 - [ ] Task scheduler
 - [x] I/O fan-out via futures: `db.query_async`, `db.one_async`, `db.exec_async`, `apps.call_async`, `future:await`, `parallel.all`; at most 16 un-awaited futures per request, canceled with the request; refused inside transactions and coroutines. Design in `docs/CONCURRENCY_DESIGN.md` (replaces coroutine `parallel.run`; the coroutine spike is pinned by `luavm/coroutine_spike_test.go`). Verified 2026-11-10 (`go test -race ./...` green) against fake drivers and a fake app caller. Not done: a benchmark of an N-query handler sequential vs concurrent (the real-MariaDB test now exists for the pool, not for the futures)
 - [ ] Named CPU tasks (`task.run`) with serialized args

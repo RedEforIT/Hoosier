@@ -1,6 +1,6 @@
 # Password hashing and the CPU worker pool (Milestone 3)
 
-Status: **written, not yet run** (see `progress.md`). Decisions below were
+Status: **built and verified** (`go test -race ./...` green, 2026-11-10). Decisions below were
 settled as "whatever is most secure"; where the build differs from the first
 draft, the section says so.
 
@@ -74,9 +74,7 @@ runs one hash per core; extra lanes would compete with the other slots for the
 same cores. Flags: `-password-memory-mib` and `-password-time` (bounded by the
 same limits as above). Tests use tiny parameters so the suite stays fast.
 
-The time per hash is not measured yet. Expect tens of milliseconds to roughly
-a hundred on one modern core; I will measure it and record it in `progress.md`
-rather than guess.
+The time per hash is about 135 ms at these defaults (see "Measured" below).
 
 ## The worker pool (`internal/cpupool`)
 
@@ -141,7 +139,7 @@ in `cmd/hoosier` set the costs and the pool for the whole process.
 
 ## Measured (2026-11-10)
 
-Apple M1 Pro, darwin/arm64, Go 1.27.3, defaults (64 MiB, t = 3, p = 1, pool of 4
+A multi-core laptop, Go 1.27, defaults (64 MiB, t = 3, p = 1, pool of 4
 slots). `go test -run '^$' -bench Password -benchmem -cpu 1,4,8 ./internal/luaapi/`;
 argon2id plus the pool, no Lua. Eight to thirty iterations per case, so expect
 run-to-run noise.

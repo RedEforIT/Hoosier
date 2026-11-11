@@ -175,13 +175,13 @@ func TestEchoJSONBody(t *testing.T) {
 
 func TestFormBody(t *testing.T) {
 	s := newTestServer(t, opts{})
-	rec := post(s, "/form", "application/x-www-form-urlencoded", "name=colin")
+	rec := post(s, "/form", "application/x-www-form-urlencoded", "name=alice")
 	if rec.Code != 200 {
 		t.Fatalf("status = %d, body = %q", rec.Code, rec.Body.String())
 	}
 	var got map[string]string
 	must(t, json.Unmarshal(rec.Body.Bytes(), &got))
-	if got["name"] != "colin" {
+	if got["name"] != "alice" {
 		t.Errorf("got %v", got)
 	}
 }

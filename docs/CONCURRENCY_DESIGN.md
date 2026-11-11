@@ -151,7 +151,7 @@ B2 has a user.
 
 ## Build order
 
-1. Run the spike tests; record results in `progress.md`.
+1. Run the spike tests and record the results here (done; see "Why futures instead of coroutines").
 2. Split `luaapi/db.go` `op` into prepare/run/finish (no behaviour change,
    existing tests must stay green).
 3. Futures: `future` type, `db.*_async`, `await`, `parallel.all`, limits,

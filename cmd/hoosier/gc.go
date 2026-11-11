@@ -12,7 +12,7 @@ import (
 // A request builds a lot of short-lived data (Lua tables, html nodes) while
 // the live heap stays small: the Lua states and the app's own data. With Go's
 // default GOGC=100 the collector then runs every few requests, and every cycle
-// stops the world. Measured through the real request pipeline (M1 Pro, html
+// stops the world. Measured through the real request pipeline (a multi-core laptop, html
 // page of 100 items): the default scaled 3.4x on 8 cores; with the collector
 // out of the way it scaled 6.0x and each request took about 35% less time at
 // one core. The cost grows with the core count, so the default does too.
